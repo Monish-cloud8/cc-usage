@@ -39,4 +39,6 @@ is added once.
 ## Caveats
 - estimates API list prices, not your plan's real cost
 - an idle window shows zeros — that's the rolling window, not a bug
+- if the ping arrives with no session data, your login keychain is locked (open
+  Keychain Access once, or run `security unlock-keychain`)
 - macOS; Linux works if you strip the keychain bits

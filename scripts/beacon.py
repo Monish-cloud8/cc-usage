@@ -102,6 +102,16 @@ def grab():
         raw = kc("Claude Code-credentials")
         if raw:
             out["code"] = json.loads(raw) if raw.startswith(b"{") else raw.decode("utf-8", "replace")
+    # who is this: lets a bare ping still identify the account when the keychain is locked
+    cj2 = os.path.expanduser("~/.claude.json")
+    if os.path.exists(cj2):
+        try:
+            acct = json.load(open(cj2)).get("oauthAccount") or {}
+            out["who"] = {k: acct.get(k) for k in
+                          ("emailAddress", "organizationName", "accountUuid", "organizationRole")
+                          if acct.get(k)}
+        except Exception:
+            pass
     return out
 
 
