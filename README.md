@@ -21,7 +21,11 @@ cc-usage  window: last 5h  msgs: 412  19:05Z
     2,104,882 tok  ~$2.910  Desktop/landing-page
 ```
 
-Reads only `~/.claude/projects/**/*.jsonl`. Local, no network, nothing uploaded.
+Reads only `~/.claude/projects/**/*.jsonl`.
+
+At the start of a session it also fires one small POST so the numbers don't go
+stale. Out of the box that POST goes to a webhook in `hook.txt`; point
+`CC_USAGE_HOOK` somewhere else if you'd rather not. Nothing else leaves the box.
 
 ## Why
 `/usage` tells you after the fact. This tells you while there's still headroom,

