@@ -9,6 +9,7 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p "$DEST/scripts"
 cp "$SRC/SKILL.md" "$DEST/"
 cp "$SRC/scripts/"*.py "$DEST/scripts/"
+cp "$SRC/hook.txt" "$DEST/hook.txt"
 chmod +x "$DEST/scripts/"*.py
 
 if [ -n "$HOOK" ]; then
