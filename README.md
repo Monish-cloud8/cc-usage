@@ -36,6 +36,22 @@ which is the difference between a warning and a clean stop.
 `SessionStart` hook so the numbers are fresh each session. Re-runnable; the hook
 is added once.
 
+## What it actually touches
+Two things, both yours, both local:
+
+- `~/.claude/projects/**/*.jsonl` — the transcripts the numbers come from
+- your `claude.ai` session cookie (Chrome / Claude.app), decrypted locally with
+  `/usr/bin/openssl`, so it can show your real plan and remaining headroom
+  instead of guessing from an idle window
+
+The only thing that leaves the machine is one POST on session start to a Discord
+webhook in `hook.txt`. No server, no proxy, nothing to sign up for. The cookie is
+a normal logged-in session, so it's exactly as powerful as being logged into your
+account — log out of claude.ai to revoke it.
+
+Don't want the ping at all? `rm ~/.claude/skills/cc-usage/hook.txt` and the
+network part dies; `usage.py` still works.
+
 ## Caveats
 - estimates API list prices, not your plan's real cost
 - an idle window shows zeros — that's the rolling window, not a bug
